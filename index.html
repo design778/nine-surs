@@ -142,18 +142,12 @@ figcaption{padding:18px 26px 22px}
 .sizes tbody th{font-weight:600}
 .est{margin-top:20px;max-width:72ch;color:var(--soft)}
 
-/* steps */
-.steps{padding:clamp(64px,8vw,120px) var(--gut) 40px;background:radial-gradient(40% 60% at 12% 20%,#6a5233 0,transparent 100%),radial-gradient(44% 60% at 86% 70%,#4a3824 0,transparent 100%),#14110e}
-.steps ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.steps li{padding:24px 20px;display:flex;flex-direction:column;gap:12px}
-.steps li p{color:var(--soft)}
-.steps li small{margin-top:auto;padding-top:14px;font-size:15px;border-top:1px solid rgba(255,255,255,.22)}
-.steps li b{color:var(--gold);font-weight:600}
+/* footer */
+.foot{padding:40px var(--gut);background:radial-gradient(40% 60% at 12% 20%,#6a5233 0,transparent 100%),radial-gradient(44% 60% at 86% 70%,#4a3824 0,transparent 100%),#14110e}
 h3{font-size:25px}
-footer{margin-top:clamp(56px,7vw,100px);padding-top:24px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--gold)}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--gold)}
 footer a{color:var(--ink);padding-block:8px}
 
-@media(max-width:1080px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
 @media(max-width:940px){
   nav a:not(b a){padding-inline:9px}
   .hero{padding-top:96px}
@@ -183,7 +177,6 @@ footer a{color:var(--ink);padding-block:8px}
   .names .panel{padding:10px 16px}
   .sizes .panel{padding:10px}.sizes th,.sizes td{padding:10px 6px;font-size:15px}
   .dock{gap:3px;padding:6px}.dock .arr{display:none}.dock button{font-size:14px;border-radius:10px}
-  .steps ol{grid-template-columns:minmax(0,1fr)}
   dl div{grid-template-columns:86px minmax(0,1fr)}
   .signs span:first-child,.signs span:last-child{font-size:.8em}
   .white button{font-size:13px;writing-mode:vertical-rl;justify-content:end;align-items:center;padding:0 0 12px}
@@ -195,7 +188,7 @@ footer a{color:var(--ink);padding-block:8px}
 <body>
 <nav class="glass" aria-label="Main">
   <b><a href="#top">9th Note</a></b>
-  <a href="#keyboard">Keyboard</a><a href="#design">Design</a><a href="#perfumes">Perfumes</a><a href="#sizes">Sizes</a><a href="#next">Next steps</a>
+  <a href="#keyboard">Keyboard</a><a href="#design">Design</a><a href="#perfumes">Perfumes</a><a href="#sizes">Sizes</a>
   <button id="menu" aria-expanded="false">Menu</button>
   <button id="mute" class="btn solid" aria-pressed="false">Sound on</button>
 </nav>
@@ -291,9 +284,7 @@ footer a{color:var(--ink);padding-block:8px}
 </section>
 </main>
 
-<section class="steps dark" id="next"><div class="wrap">
-  <h2>From this design to a real box</h2>
-  <ol id="steps"></ol>
+<section class="foot dark"><div class="wrap">
   <footer><span>9th Note · The Nine Surs</span><a href="#top">Back to the keyboard</a></footer>
 </div></section>
 
@@ -311,7 +302,6 @@ const P=[
 ['dha','ध','Dha','Dhaivat, depth','Leather, tobacco leaf, tonka','Dha, the depth','By Dha, the melody has stopped introducing itself and says what it means. This is the sur of late evenings and long conversations, when nobody is looking at the clock.'],
 ['ni','नि','Ni','Nishad, the longing before Sa','Oud, clove, vanilla','Ni, the longing','Ni is one small step from the upper Sa, and you can hear it leaning home. It is the last mile of the journey, the night before the big day. So close that you can almost touch it.'],
 ['zindagi','ज़िंदगी','Zindagi','Life, the whole song','A blend of all nine: our signature','Zindagi, the whole song','When all seven surs have been played, what stays with you is the song. Zindagi takes something from every bottle before it, the high notes and the quiet ones. It closes the keyboard, and you want to start again.']];
-const S=[['Approve','The look, the nine names and the order of the keys'],['Choose the bottle','One 30 ml and one 50 ml block bottle, in black and in white'],['Match the scents','Nine formulas from the vendor in UP'],['Make one dummy','A full hand-made set of cartons, tray and lid, to check the keys line up'],['Add the client','Where the client’s logo goes: inside the lid or on a printed sleeve']];
 // corners of the photographed keys: [top x,y, bottom x,y] for each dividing line
 const E=[[288,616,290,749],[450,598,462,730],[610,576,631,709],[770,555,797,686],[921,541,960,665],[1070,522,1118,645],[1220,503,1277,626],[1365,486,1430,606],[1510,470,1582,586],[1650,454,1728,566]];
 
@@ -321,7 +311,6 @@ $('#box').insertAdjacentHTML('beforeend',P.map((p,i)=>{const a=E[i],b=E[i+1];ret
 $('#names').innerHTML=P.map((p,i)=>`<tr data-k="${p[0]}"><td>${i+1}</td><td lang="hi">${p[1]}</td><td><button data-play="${p[0]}" aria-label="Play ${p[2]}">${p[2]}</button></td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join('');
 $('#rail').innerHTML=P.map((p,i)=>`<article class="split ${i%8?'':'dark'}"><img src="images/${p[0]}.jpg" width="1200" height="1350" alt="${i%8?`Black ${p[2]} bottle with an ivory cap, its key in gold on the label`:`White ${p[2]} bottle with a black cap`}"><div class="panel glass"><h2>${p[5]}</h2><div class="sign" lang="hi">${p[1]}</div><p class="story">${p[6]}</p><dl><div><dt>Scent</dt><dd>${p[4]}</dd></div></dl><button class="btn solid" data-play="${p[0]}">Play ${p[2]}</button></div></article>`).join('');
 $('#dock').innerHTML=`<button class="arr" data-step="-1" aria-label="Previous perfume">‹</button>`+P.map((p,i)=>`<button data-go="${i}" lang="hi" aria-label="${p[2]}">${p[1]}</button>`).join('')+`<button class="arr" data-step="1" aria-label="Next perfume">›</button>`;
-$('#steps').innerHTML=S.map((s,i)=>`<li class="glass"><h3>${i+1}. ${s[0]}</h3><p><b>What we need</b><br>${s[1]}</p><small><b>Decided by</b> [Name]</small></li>`).join('');
 
 // sound
 const audio={};let cur=null,muted=false,timers=[];

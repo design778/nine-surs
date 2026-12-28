@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Nine Surs</title>
+<meta name="claude:search" content="Product website for The Nine Surs, a nine-perfume gift set by 9th Note shaped like a piano keyboard. Visitors play the keys to hear each sur, browse nine perfume stories, and compare the 30 ml and 50 ml sets. Frosted glass panels over studio photographs in stone grey, piano black and gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:only light;--stone:#cbc8c2;--ink:#191613;--soft:#3d3832;--gold:#6f4c17;--black:#14110e;
+  --head:Marcellus,Cambria,Georgia,serif;--body:Mukta,"Nirmala UI","Segoe UI",sans-serif;
+  --gut:max(5vw,16px);--glass:rgba(255,255,255,.46);--edge:rgba(255,255,255,.75)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,92px)}
+h2{font-size:clamp(30px,3.5vw,50px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #a8752a;outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto}
+section{position:relative}
+.dark{--ink:#f6f1e8;--soft:#d5cdc0;--gold:#e5bb76;--glass:rgba(48,42,36,.5);--edge:rgba(255,255,255,.24);color:var(--ink);background:var(--black)}
+
+/* the glass */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,0) 42%),var(--glass);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  border:1px solid var(--edge);border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -14px 30px -18px rgba(255,255,255,.5),0 26px 60px -24px rgba(25,18,10,.45)}
+.dark .glass{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%),var(--glass);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 26px 60px -24px #000}
+.panel{padding:clamp(22px,2.6vw,38px)}
+.panel h2+p,.panel h2+dl{margin-top:14px}
+.panel p{color:var(--soft);max-width:62ch}
+
+nav{--glass:rgba(255,255,255,.66)!important;position:fixed;z-index:9;top:14px;left:var(--gut);right:var(--gut);max-width:1240px;margin:auto;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 22px;border-radius:99px!important}
+nav b{font:400 21px var(--head);margin-right:auto;white-space:nowrap}
+nav b a{padding:0!important}
+nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
+nav a:not(b a):hover{background:rgba(255,255,255,.5)}
+.btn{min-height:46px;padding:8px 22px;border-radius:99px!important;font-weight:500;border:1px solid var(--edge)}
+.btn:hover{filter:brightness(1.06)}
+.btn.solid{background:var(--black);color:#fff;border-color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -14px #000}
+#menu{display:none;min-height:44px;padding:6px 16px;border:0;background:none;font-size:16px}
+#mute{min-height:44px;padding:6px 18px;font-size:16px;white-space:nowrap}
+
+/* hero: the photographed keys are playable */
+.hero{background:#cfccc7;overflow:hidden}
+.hero>svg{width:100%;height:auto;aspect-ratio:16/9}
+.hero polygon{fill:transparent;cursor:pointer;transition:fill .18s}
+.hero polygon:hover{fill:rgba(229,187,118,.35)}
+.hero polygon.on{fill:rgba(226,165,66,.72)}
+.hero .copy{position:absolute;top:clamp(84px,7.2vw,140px);left:max(var(--gut),calc((100vw - 1240px)/2));max-width:680px}
+.hero .row{margin-top:16px}
+.hero .copy p{font-size:clamp(18px,1.6vw,23px);margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* keyboard */
+.keys-band{padding:clamp(64px,8vw,120px) var(--gut);background:
+  radial-gradient(38% 60% at 14% 30%,#f6e3bd 0,transparent 100%),radial-gradient(34% 60% at 84% 76%,#8c7f70 0,transparent 100%),radial-gradient(40% 50% at 60% 10%,#fff 0,transparent 100%),#b9b3aa}
+.board{margin-top:34px;padding:clamp(10px,1.6vw,22px)}
+.signs,.white{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+.signs{padding-block:6px 14px;text-align:center;font-size:clamp(17px,3vw,38px);line-height:1.3}
+.signs span:first-child,.signs span:last-child{color:var(--gold);font-size:.82em;align-self:center}
+.keybed{position:relative}
+.white{gap:clamp(2px,.35vw,5px)}
+.white button{height:clamp(210px,30vw,370px);padding:0 0 16px;display:flex;align-items:end;justify-content:center;border:1px solid #fff;border-radius:4px 4px 14px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.88));box-shadow:inset 0 -10px 16px -8px rgba(60,45,25,.28),0 12px 20px -10px rgba(40,28,12,.5);
+  font-weight:600;font-size:clamp(13px,1.35vw,18px);transition:transform .12s,background .12s}
+.white button:hover{background:rgba(255,255,255,.96)}
+.white button.on{transform:translateY(5px);background:linear-gradient(180deg,#fbe7c0,#dfa94f)}
+.white button:first-child,.white button:last-child{color:var(--gold)}
+.white button.on{color:var(--ink)!important}
+.keybed i{position:absolute;top:0;width:6%;height:58%;transform:translateX(-50%);pointer-events:none;border-radius:2px 2px 9px 9px;
+  background:linear-gradient(100deg,#5a534b 0,#221e1a 26%,#0c0a08 70%,#38322b);box-shadow:inset 0 -9px 0 -2px #37312b,inset 0 1px 0 rgba(255,255,255,.4),0 14px 16px -8px rgba(0,0,0,.6)}
+.under{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;margin-top:28px}
+.under p{max-width:68ch;color:var(--soft)}
+
+/* full-bleed photographs */
+.shot>img{width:100%;height:auto}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 44px;align-items:center;width:min(1240px,90vw);margin-inline:auto;padding:22px 34px}
+.bar h2{font-size:clamp(28px,2.7vw,40px)}
+.bar h2+p{margin:0}
+.low .bar{position:absolute;left:0;right:0;bottom:3%}
+.high{padding-top:clamp(48px,5vw,84px);background:radial-gradient(40% 60% at 12% 0,#f3dcb0 0,transparent 100%),#bdb8b0}
+.high .bar{margin-bottom:28px}
+
+/* photograph with overlapping panel */
+.split{background:radial-gradient(50% 70% at 8% 20%,#fff 0,transparent 100%),radial-gradient(40% 60% at 30% 100%,#d9c4a0 0,transparent 100%),#b7b3ac}
+.split.dark{background:radial-gradient(50% 70% at 6% 10%,#65513a 0,transparent 100%),radial-gradient(40% 60% at 34% 100%,#41301c 0,transparent 100%),#14110e}
+.split{display:grid;align-items:center;min-height:min(56vw,760px);padding:60px var(--gut)}
+.split>img{position:absolute;right:0;top:0;height:100%;width:58%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.split .panel{position:relative;width:min(52%,620px);margin-left:max(0px,calc((90vw - 1240px)/2))}
+dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+dl div:last-child{padding-bottom:0}
+dt{color:var(--gold);font-weight:600}
+dd{color:var(--soft)}
+
+/* names */
+.names{padding:clamp(64px,8vw,120px) var(--gut);overflow:hidden;background:#6f6860}
+.names>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.names .wrap{position:relative}
+.top{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:end;margin-bottom:26px}
+.top p{max-width:46ch}
+.names .top{color:#fff}
+.names .glass{--glass:rgba(247,244,239,.76)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:12px 14px;vertical-align:middle}
+tr+tr>*,tbody tr>*{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+thead th{color:var(--gold);font-weight:600}
+.names table{font-size:18px}
+.names td:nth-child(2){font-size:26px;line-height:1.2;color:var(--gold)}
+.names td button{border:0;background:none;padding:0;min-height:44px;min-width:44px;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.names tr.on{background:rgba(226,165,66,.4)}
+
+/* stories */
+.stories{background:var(--black)}
+#rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+#rail article>img{width:50%}
+#rail article{flex:0 0 100%;scroll-snap-align:start;position:relative;padding-bottom:150px}
+#rail .sign{font-size:clamp(76px,9vw,136px);line-height:1.25;color:var(--gold);margin-block:6px 4px}
+#rail .story{font-size:18px}
+#rail dl{margin-top:20px}
+#rail .btn{margin-top:22px}
+.dock{position:absolute;left:0;right:0;bottom:26px;margin:auto;width:min(760px,calc(100% - 32px));display:flex;gap:6px;padding:8px}
+.dock button{flex:1 1 0;min-height:52px;padding:0 2px;border:0;border-radius:14px;background:rgba(255,255,255,.66);color:#191613;font-size:18px}
+.dock button[aria-current=true]{background:linear-gradient(180deg,#fbe7c0,#dfa94f)}
+.dock .arr{flex:0 0 52px;background:#191613;color:#fff;font-size:22px}
+
+/* sizes */
+.sizes{padding:clamp(64px,8vw,120px) var(--gut);background:radial-gradient(40% 50% at 90% 10%,#f3dcb0 0,transparent 100%),radial-gradient(50% 50% at 10% 90%,#978b7c 0,transparent 100%),#c4bfb7}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;align-items:stretch;margin-top:30px}
+figure{margin:0;overflow:hidden;display:flex;flex-direction:column}
+figure img{width:100%;flex:1;object-fit:cover}
+figcaption{padding:18px 26px 22px}
+.sizes td:not(:first-child),.sizes thead th{font-variant-numeric:tabular-nums}
+.sizes tbody th{font-weight:600}
+.est{margin-top:20px;max-width:72ch;color:var(--soft)}
+
+/* steps */
+.steps{padding:clamp(64px,8vw,120px) var(--gut) 40px;background:radial-gradient(40% 60% at 12% 20%,#6a5233 0,transparent 100%),radial-gradient(44% 60% at 86% 70%,#4a3824 0,transparent 100%),#14110e}
+.steps ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.steps li{padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.steps li p{color:var(--soft)}
+.steps li small{margin-top:auto;padding-top:14px;font-size:15px;border-top:1px solid rgba(255,255,255,.22)}
+.steps li b{color:var(--gold);font-weight:600}
+h3{font-size:25px}
+footer{margin-top:clamp(56px,7vw,100px);padding-top:24px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--gold)}
+footer a{color:var(--ink);padding-block:8px}
+
+@media(max-width:1080px){.steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
+@media(max-width:940px){
+  nav a:not(b a){padding-inline:9px}
+  .hero{padding-top:96px}
+  .hero .copy{position:static;padding-inline:var(--gut);max-width:none}
+  .hero>svg{width:112%;max-width:none;margin-left:-6%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+  .low{padding-bottom:36px;background:#a39e96}
+  .low .bar{position:relative;margin-top:-28px}
+  .bar{grid-template-columns:minmax(0,1fr);padding:22px}
+  .split{display:block;padding:0 0 36px;min-height:0}
+  .split>img{position:static;width:100%;height:auto;aspect-ratio:1/1;-webkit-mask:none;mask:none}
+  .split .panel{width:auto;margin:-56px var(--gut) 0}
+  #rail article{padding-bottom:120px}
+  #rail article>img{width:100%;aspect-ratio:8/9}
+  .pair{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+  #menu{display:block}
+  nav{flex-wrap:wrap;border-radius:28px!important}
+  nav a:not(b a){display:none;flex:1 0 100%;order:2}
+  nav.open a:not(b a){display:block}
+  .names thead{display:none}
+  .names tbody tr{display:grid;grid-template-columns:22px 76px minmax(0,1fr);column-gap:10px;padding:10px 0;border-top:1px solid rgba(25,22,19,.18)}
+  .names td{border:0!important;padding:0 2px}
+  .names td:nth-child(1){padding-top:10px}
+  .names td:nth-child(2){grid-row:1/4;grid-column:2;padding-top:6px}
+  .names td:nth-child(n+3){grid-column:3}
+  .names .panel{padding:10px 16px}
+  .sizes .panel{padding:10px}.sizes th,.sizes td{padding:10px 6px;font-size:15px}
+  .dock{gap:3px;padding:6px}.dock .arr{display:none}.dock button{font-size:14px;border-radius:10px}
+  .steps ol{grid-template-columns:minmax(0,1fr)}
+  dl div{grid-template-columns:86px minmax(0,1fr)}
+  .signs span:first-child,.signs span:last-child{font-size:.8em}
+  .white button{font-size:13px;writing-mode:vertical-rl;justify-content:end;align-items:center;padding:0 0 12px}
+  .board{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Main">
+  <b><a href="#top">9th Note</a></b>
+  <a href="#keyboard">Keyboard</a><a href="#design">Design</a><a href="#perfumes">Perfumes</a><a href="#sizes">Sizes</a><a href="#next">Next steps</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <button id="mute" class="btn solid" aria-pressed="false">Sound on</button>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="copy">
+    <h1>The Nine Surs</h1>
+    <p>A nine-perfume combo pack by 9th Note, played on one keyboard</p>
+    <div class="row"><button class="btn solid" data-play="scale">Play the scale</button><a class="btn glass" href="#perfumes" style="color:inherit;text-decoration:none;display:flex;align-items:center">Meet the nine</a></div>
+  </div>
+  <svg id="box" viewBox="0 0 1920 1080" role="img" aria-label="Black gift box with a raised piano keyboard, nine names above the keys and the 9th Note logo"><image href="images/box-closed.jpg" width="1920" height="1080"/></svg>
+</section>
+
+<section class="keys-band" id="keyboard"><div class="wrap">
+  <h2>Khushi begins, seven surs play, Zindagi completes</h2>
+  <div class="board glass">
+    <div class="signs" id="signs" lang="hi"></div>
+    <div class="keybed"><div class="white" id="white"></div><i style="left:22.22%"></i><i style="left:33.33%"></i><i style="left:55.55%"></i><i style="left:66.66%"></i><i style="left:77.77%"></i></div>
+  </div>
+  <div class="under">
+    <p>Set side by side, the nine packs follow a real piano. Black keys sit only where a piano has them, between Sa and Re, Re and Ga, Ma and Pa, Pa and Dha, Dha and Ni.</p>
+    <button class="btn solid" data-play="scale">Play Sa Re Ga Ma Pa Dha Ni Sa</button>
+  </div>
+</div></section>
+
+<section class="shot low" id="design">
+  <img src="images/cartons.jpg" width="1920" height="1080" alt="Nine white cartons standing side by side, forming a piano keyboard with a black name band above">
+  <div class="panel bar glass dark"><h2>The outer cartons: nine boxes, one keyboard</h2><p>Each carton is one white key. The black band on top carries its sur, and raised black half-keys meet their neighbour to complete the keyboard.</p></div>
+</section>
+
+<section class="split">
+  <img src="images/carton-and-bottle.jpg" width="960" height="1080" alt="White piano-key carton and black bottle for Sa">
+  <div class="panel glass"><h2>Carton and bottle, one sur each</h2><dl>
+    <div><dt>Name band</dt><dd>Matt black top with the sur in Hindi and English, in white.</dd></div>
+    <div><dt>Key body</dt><dd>Soft white board. The black keys are raised, so you can feel them.</dd></div>
+    <div><dt>Bottle</dt><dd>Gloss black glass, clear thick base, ivory block cap, gold collar.</dd></div>
+    <div><dt>Label</dt><dd>The sur, the 9N mark and a small keyboard with this note in gold.</dd></div></dl></div>
+</section>
+
+<section class="shot low">
+  <img src="images/bottles.jpg" width="1920" height="1080" alt="Nine bottles in a row: white Khushi and Zindagi at the ends, seven black sur bottles between">
+  <div class="panel bar glass dark"><h2>The bottles: black inside the white</h2><p>The seven surs are black glass with an ivory cap. Khushi and Zindagi turn it around: white glass with a black cap.</p></div>
+</section>
+
+<section class="split dark">
+  <img src="images/bookends.jpg" width="960" height="1080" alt="White Khushi and Zindagi bottles with black caps">
+  <div class="panel glass"><h2>Khushi and Zindagi, the two bookends</h2><dl>
+    <div><dt>Khushi</dt><dd>The first bottle. Happiness, before the music starts.</dd></div>
+    <div><dt>Zindagi</dt><dd>The ninth bottle. Life, after every note is played.</dd></div>
+    <div><dt>Colour</dt><dd>White bottle, black cap. The opposite of the seven surs.</dd></div>
+    <div><dt>Carton</dt><dd>A plain white key with the name in gold foil.</dd></div></dl></div>
+</section>
+
+<section class="shot high">
+  <div class="panel bar glass"><h2>The complete box, open</h2><p>Keyboard on the lid, keyboard inside. The 9th Note logo sits above, with a name over every key.</p></div>
+  <img src="images/box-open-50ml.jpg" width="1920" height="860" alt="Open 50 ml set: nine cartons in a black tray forming a keyboard, with the matching black lid behind">
+</section>
+
+<section class="names" id="perfumes">
+  <img src="images/bottles.jpg" alt="">
+  <div class="wrap">
+    <div class="top"><h2>Nine names, nine perfumes</h2><p>The scents are proposals. Match each one to the formula our vendor has ready.</p></div>
+    <div class="panel glass"><table><thead><tr><th>No.</th><th>Sign</th><th>Name</th><th>What it stands for</th><th>Proposed scent</th></tr></thead><tbody id="names"></tbody></table></div>
+    <div class="row"><button class="btn glass" data-play="high-sa">Play the high Sa</button></div>
+  </div>
+</section>
+
+<section class="stories" id="stories" aria-label="The nine stories">
+  <div id="rail" tabindex="0" aria-label="Nine perfume stories, scroll sideways"></div>
+  <div class="dock glass" id="dock"></div>
+</section>
+
+<section class="sizes" id="sizes"><div class="wrap">
+  <h2>Two versions: 30 ml and 50 ml</h2>
+  <div class="pair">
+    <figure class="glass"><img src="images/sizes.jpg" width="1664" height="860" alt="Pa carton and bottle in 30 ml on the left and 50 ml on the right"><figcaption>Left, 30 ml. Right, 50 ml. Cartons and bottles match. The size and the lid colour change.</figcaption></figure>
+    <div class="panel glass"><table>
+      <thead><tr><td></td><th>30 ml set</th><th>50 ml set</th></tr></thead><tbody>
+      <tr><th>Lid</th><td>White, black print</td><td>Piano black, gold foil</td></tr>
+      <tr><th>Total perfume</th><td>270 ml</td><td>450 ml</td></tr>
+      <tr><th>Bottle, with cap</th><td>35 × 26 × 90 mm</td><td>40 × 29 × 106 mm</td></tr>
+      <tr><th>Carton</th><td>41 × 32 × 100 mm</td><td>46 × 36 × 116 mm</td></tr>
+      <tr><th>Complete box</th><td>385 × 116 × 41 mm</td><td>430 × 132 × 45 mm</td></tr>
+      <tr><th>Best for</th><td>Teams, larger orders</td><td>Directors, key clients</td></tr></tbody></table></div>
+  </div>
+  <p class="est">Sizes are design estimates. Fix them after the real bottle is chosen, because the cartons and tray are cut to fit it.</p>
+</div></section>
+
+<section class="shot high">
+  <div class="panel bar glass"><h2>The 30 ml set, in a white lid</h2><p>The same nine cartons and the same order, in a lighter, more compact box.</p></div>
+  <img src="images/box-open-30ml.jpg" width="1920" height="860" alt="Open 30 ml set with a white keyboard lid behind the tray of nine cartons">
+</section>
+</main>
+
+<section class="steps dark" id="next"><div class="wrap">
+  <h2>From this design to a real box</h2>
+  <ol id="steps"></ol>
+  <footer><span>9th Note · The Nine Surs</span><a href="#top">Back to the keyboard</a></footer>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// id, sign, name, stands for, scent, story title, story
+const P=[
+['khushi','ख़ुशी','Khushi','Happiness, the opening','Orange blossom, pear, white musk','Khushi, the opening','Before the first note there is a smile. Khushi is the breath you take before the song begins: good news on the phone, a door opening, someone you were hoping to see. That is why it stands first.'],
+['sa','सा','Sa','Shadja, the home note','Sandalwood, amber','Sa, the home note','Every raag leaves from Sa and comes back to it. A singer finds it before anything else, and the tanpura holds it all evening. This bottle is the home you carry with you, warm and steady.'],
+['re','रे','Re','Rishabh, first light','Bergamot, tulsi, green leaf','Re, first light','One step up from home, and the day begins. Re is early light on a quiet street, tulsi in the courtyard, a window just opened. It is for people who start before everyone else.'],
+['ga','ग','Ga','Gandhar, warmth','Rose, saffron','Ga, the warmth','Ga is where a tune begins to glow. Play it pure and the melody turns bright; soften it and the mood turns tender. This bottle keeps the glow: a full room, and people you like in it.'],
+['ma','म','Ma','Madhyam, the centre','Mogra, white tea','Ma, the centre','Three surs sit below Ma and three sit above. Everything balances here. It is the calm in the middle of a busy day, an evening with nowhere else to be and white flowers by the door.'],
+['pa','प','Pa','Pancham, the steady note','Vetiver, cedar','Pa, the steady note','Of the seven surs, only Sa and Pa never turn sharp or flat. Pa is the friend who shows up and the colleague everyone leans on. It holds its place, so the others can move.'],
+['dha','ध','Dha','Dhaivat, depth','Leather, tobacco leaf, tonka','Dha, the depth','By Dha, the melody has stopped introducing itself and says what it means. This is the sur of late evenings and long conversations, when nobody is looking at the clock.'],
+['ni','नि','Ni','Nishad, the longing before Sa','Oud, clove, vanilla','Ni, the longing','Ni is one small step from the upper Sa, and you can hear it leaning home. It is the last mile of the journey, the night before the big day. So close that you can almost touch it.'],
+['zindagi','ज़िंदगी','Zindagi','Life, the whole song','A blend of all nine: our signature','Zindagi, the whole song','When all seven surs have been played, what stays with you is the song. Zindagi takes something from every bottle before it, the high notes and the quiet ones. It closes the keyboard, and you want to start again.']];
+const S=[['Approve','The look, the nine names and the order of the keys'],['Choose the bottle','One 30 ml and one 50 ml block bottle, in black and in white'],['Match the scents','Nine formulas from the vendor in UP'],['Make one dummy','A full hand-made set of cartons, tray and lid, to check the keys line up'],['Add the client','Where the client’s logo goes: inside the lid or on a printed sleeve']];
+// corners of the photographed keys: [top x,y, bottom x,y] for each dividing line
+const E=[[288,616,290,749],[450,598,462,730],[610,576,631,709],[770,555,797,686],[921,541,960,665],[1070,522,1118,645],[1220,503,1277,626],[1365,486,1430,606],[1510,470,1582,586],[1650,454,1728,566]];
+
+$('#signs').innerHTML=P.map(p=>`<span>${p[1]}</span>`).join('');
+$('#white').innerHTML=P.map(p=>`<button data-play="${p[0]}" data-k="${p[0]}">${p[2]}</button>`).join('');
+$('#box').insertAdjacentHTML('beforeend',P.map((p,i)=>{const a=E[i],b=E[i+1];return `<polygon data-play="${p[0]}" data-k="${p[0]}" points="${a[0]},${a[1]} ${b[0]},${b[1]} ${b[2]},${b[3]} ${a[2]},${a[3]}"><title>Play ${p[2]}</title></polygon>`}).join(''));
+$('#names').innerHTML=P.map((p,i)=>`<tr data-k="${p[0]}"><td>${i+1}</td><td lang="hi">${p[1]}</td><td><button data-play="${p[0]}" aria-label="Play ${p[2]}">${p[2]}</button></td><td>${p[3]}</td><td>${p[4]}</td></tr>`).join('');
+$('#rail').innerHTML=P.map((p,i)=>`<article class="split ${i%8?'':'dark'}"><img src="images/${p[0]}.jpg" width="1200" height="1350" alt="${i%8?`Black ${p[2]} bottle with an ivory cap, its key in gold on the label`:`White ${p[2]} bottle with a black cap`}"><div class="panel glass"><h2>${p[5]}</h2><div class="sign" lang="hi">${p[1]}</div><p class="story">${p[6]}</p><dl><div><dt>Scent</dt><dd>${p[4]}</dd></div></dl><button class="btn solid" data-play="${p[0]}">Play ${p[2]}</button></div></article>`).join('');
+$('#dock').innerHTML=`<button class="arr" data-step="-1" aria-label="Previous perfume">‹</button>`+P.map((p,i)=>`<button data-go="${i}" lang="hi" aria-label="${p[2]}">${p[1]}</button>`).join('')+`<button class="arr" data-step="1" aria-label="Next perfume">›</button>`;
+$('#steps').innerHTML=S.map((s,i)=>`<li class="glass"><h3>${i+1}. ${s[0]}</h3><p><b>What we need</b><br>${s[1]}</p><small><b>Decided by</b> [Name]</small></li>`).join('');
+
+// sound
+const audio={};let cur=null,muted=false,timers=[];
+const SCALE=[0,.42,.84,1.26,1.68,2.1,2.52,2.94]; // note onsets measured in scale.mp3
+const light=id=>$$('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===id));
+const stop=()=>{timers.forEach(clearTimeout);timers=[];light(null);if(cur){cur.pause();cur.currentTime=0;cur=null}};
+const play=id=>{
+  stop();
+  const later=(f,s)=>timers.push(setTimeout(f,s*1000));
+  if(id==='scale'){['sa','re','ga','ma','pa','dha','ni','sa'].forEach((k,i)=>later(()=>light(k),SCALE[i]));later(()=>light(null),SCALE[7]+1.2)}
+  else{light(id==='high-sa'?'sa':id);later(()=>light(null),1.1)}
+  if(muted)return;
+  cur=audio[id]||(audio[id]=new Audio(`audio/${id}.mp3`));
+  cur.play().catch(()=>{});
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)play(b.dataset.play)});
+$('#mute').onclick=e=>{muted=!muted;if(muted)stop();e.target.textContent=muted?'Sound off':'Sound on';e.target.setAttribute('aria-pressed',muted)};
+const menu=o=>{$('nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',$('nav').classList.contains('open'))};
+$('#menu').onclick=()=>menu();
+$$('nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+addEventListener('keydown',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-9]$/.test(e.key))play(P[e.key-1][0])});
+
+// stories rail
+const rail=$('#rail');let at=0;
+const mark=()=>{at=Math.round(rail.scrollLeft/rail.clientWidth);$$('[data-go]').forEach((b,i)=>b.setAttribute('aria-current',i===at))};
+const go=i=>rail.scrollTo({left:Math.max(0,Math.min(8,i))*rail.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+rail.addEventListener('scroll',mark,{passive:true});
+addEventListener('resize',()=>rail.scrollTo({left:at*rail.clientWidth,behavior:'instant'}));
+rail.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(at+d)}});
+// a key on the main keyboard opens that bottle's story
+$('#white').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rail.scrollTo({left:P.findIndex(p=>p[0]===b.dataset.k)*rail.clientWidth,behavior:'instant'});$('#stories').scrollIntoView()});
+$('#dock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){go(+b.dataset.go);play(P[b.dataset.go][0])}else go(at+ +b.dataset.step)});
+mark();
+}
+</script>
+</body>
+</html>

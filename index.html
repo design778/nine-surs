@@ -37,11 +37,13 @@ section{position:relative}
 .panel h2+p,.panel h2+dl{margin-top:14px}
 .panel p{color:var(--soft);max-width:62ch}
 
-nav{--glass:rgba(255,255,255,.66)!important;position:fixed;z-index:9;top:14px;left:var(--gut);right:var(--gut);max-width:1240px;margin:auto;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 22px;border-radius:99px!important}
-nav b{font:400 21px var(--head);margin-right:auto;white-space:nowrap}
-nav b a{padding:0!important;display:block}nav b img{display:block;height:46px;width:auto}
-nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
-nav a:not(b a):hover{background:rgba(255,255,255,.5)}
+nav{position:fixed;z-index:9;top:14px;left:var(--gut);right:var(--gut);max-width:1240px;margin:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+nav .glass{--glass:rgba(255,255,255,.66);pointer-events:auto}
+nav .logo{padding:8px 16px;border-radius:20px}
+nav .logo img{display:block;height:52px;width:auto}
+nav .links{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:99px}
+nav .links a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
+nav .links a:hover{background:rgba(255,255,255,.5)}
 .btn{min-height:46px;padding:8px 22px;border-radius:99px!important;font-weight:500;border:1px solid var(--edge)}
 .btn:hover{filter:brightness(1.06)}
 .btn.solid{background:var(--black);color:#fff;border-color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -14px #000}
@@ -85,6 +87,7 @@ nav a:not(b a):hover{background:rgba(255,255,255,.5)}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px 44px;align-items:center;width:min(1240px,90vw);margin-inline:auto;padding:22px 34px}
 .bar h2{font-size:clamp(28px,2.7vw,40px)}
 .bar h2+p{margin:0}
+.low>img{aspect-ratio:1920/790;object-fit:cover;object-position:bottom} /* trims the empty top of the photo */
 .low .bar{position:absolute;left:0;right:0;bottom:3%}
 .high{padding-top:clamp(48px,5vw,84px);background:radial-gradient(40% 60% at 12% 0,#f3dcb0 0,transparent 100%),#bdb8b0}
 .high .bar{margin-bottom:28px}
@@ -167,7 +170,7 @@ footer{color:var(--soft);font-size:17px}
 @media(max-width:760px){.foot .cols{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:940px){
-  nav a:not(b a){padding-inline:9px}
+  nav .links a{padding-inline:9px}
   .hero{padding-top:96px}
   .hero .copy{position:static;padding-inline:var(--gut);max-width:none}
   .hero>svg{width:112%;max-width:none;margin-left:-6%;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
@@ -183,9 +186,10 @@ footer{color:var(--soft);font-size:17px}
 }
 @media(max-width:640px){
   #menu{display:block}
-  nav{flex-wrap:wrap;border-radius:28px!important}
-  nav a:not(b a){display:none;flex:1 0 100%;order:2}
-  nav.open a:not(b a){display:block}
+  nav .links{flex-wrap:wrap;justify-content:flex-end;border-radius:28px}
+  nav .links a{display:none;flex:1 0 100%;order:2}
+  nav.open .links{max-width:210px}
+  nav.open .links a{display:block}
   .names thead{display:none}
   .names tbody tr{display:grid;grid-template-columns:22px 76px minmax(0,1fr);column-gap:10px;padding:10px 0;border-top:1px solid rgba(25,22,19,.18)}
   .names td{border:0!important;padding:0 2px}
@@ -204,11 +208,13 @@ footer{color:var(--soft);font-size:17px}
 </style>
 </head>
 <body>
-<nav class="glass" aria-label="Main">
-  <b><a href="#top"><img src="images/logo-dark.svg" width="1562" height="1151" alt="9th Note"></a></b>
+<nav aria-label="Main">
+  <a class="logo glass" href="#top"><img src="images/logo-dark.svg" width="1562" height="1151" alt="9th Note"></a>
+  <div class="links glass">
   <a href="#keyboard">Keyboard</a><a href="#design">Design</a><a href="#perfumes">Perfumes</a><a href="#sizes">Sizes</a>
   <button id="menu" aria-expanded="false">Menu</button>
   <button id="mute" class="btn solid" aria-pressed="false">Sound on</button>
+  </div>
 </nav>
 
 <main id="top">

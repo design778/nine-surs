@@ -37,12 +37,10 @@ section{position:relative}
 .panel h2+p,.panel h2+dl{margin-top:14px}
 .panel p{color:var(--soft);max-width:62ch}
 
-nav{position:fixed;z-index:9;top:14px;left:var(--gut);right:var(--gut);max-width:1240px;margin:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+nav{position:fixed;z-index:9;top:14px;left:var(--gut);right:var(--gut);max-width:1240px;margin:auto;display:flex;align-items:flex-start;justify-content:flex-end;pointer-events:none}
 nav .glass{--glass:rgba(255,255,255,.66);pointer-events:auto}
-nav .logo{display:grid;pointer-events:auto}
-nav .logo img{grid-area:1/1;height:58px;width:auto;transition:opacity .2s}
-nav .logo img+img,nav .logo.light img{opacity:0}
-nav .logo.light img+img{opacity:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.logo{position:absolute;z-index:8;top:14px;left:max(var(--gut),calc((100% - 1240px)/2))} /* scrolls away with the page */
+.logo img{display:block;height:58px;width:auto}
 nav .links{display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:99px}
 nav .links a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
 nav .links a:hover{background:rgba(255,255,255,.5)}
@@ -210,8 +208,8 @@ footer{color:var(--soft);font-size:17px}
 </style>
 </head>
 <body>
+<a class="logo" href="#top"><img src="images/logo-dark.svg" width="1562" height="1151" alt="9th Note"></a>
 <nav aria-label="Main">
-  <a class="logo" href="#top"><img src="images/logo-dark.svg" width="1562" height="1151" alt="9th Note"><img src="images/logo.svg" width="1562" height="1151" alt=""></a>
   <div class="links glass">
   <a href="#keyboard">Keyboard</a><a href="#design">Design</a><a href="#perfumes">Perfumes</a><a href="#sizes">Sizes</a>
   <button id="menu" aria-expanded="false">Menu</button>
@@ -380,16 +378,6 @@ $$('#white button,#names button').forEach(b=>b.addEventListener('click',()=>stor
 $('#surs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();story(+a.dataset.story)}});
 $('#dock').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go){go(+b.dataset.go);play(P[b.dataset.go][0])}else go(at+ +b.dataset.step)});
 mark();
-
-// the logo has no background, so it turns light gold over dark parts of the page
-const logo=$('nav .logo');let queued=false;
-const tone=()=>{queued=false;const b=logo.getBoundingClientRect();
-  const el=document.elementsFromPoint(b.left+b.width/2,b.top+b.height/2).find(e=>!e.closest('nav'));
-  const on=el&&el.closest('.btn.solid,.glass,article,section');
-  logo.classList.toggle('light',!!on&&(on.matches('.solid,.low,.names')||!!on.closest('.dark')))};
-const queue=()=>{if(!queued){queued=true;requestAnimationFrame(tone)}};
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('load',queue);rail.addEventListener('scroll',queue,{passive:true});
-tone();
 }
 </script>
 </body>

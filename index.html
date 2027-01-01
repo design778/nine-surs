@@ -237,7 +237,7 @@ footer{color:var(--soft);font-size:17px}
   </div>
   <div class="under">
     <p>Every sur has a sound, and here every sur has a scent. Touch a key to hear its note and meet its perfume, from the first smile of Khushi to the full song of Zindagi.</p>
-    <button class="btn solid" data-play="scale">Play Sa Re Ga Ma Pa Dha Ni Sa</button>
+    <button class="btn solid" data-play="scale">Play from Khushi to Zindagi</button>
   </div>
 </div></section>
 
@@ -348,16 +348,16 @@ $('#surs').innerHTML=P.map((p,i)=>`<li><a href="#stories" data-story="${i}">${p[
 
 // sound
 const audio={};let cur=null,muted=false,timers=[];
-const SCALE=[0,.42,.84,1.26,1.68,2.1,2.52,2.94]; // note onsets measured in scale.mp3
+const SCALE=[0,1.7,2.12,2.54,2.96,3.38,3.8,4.22,4.64]; // onsets in full-scale.mp3: Khushi, the seven surs, Zindagi
 const light=id=>$$('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===id));
 const stop=()=>{timers.forEach(clearTimeout);timers=[];light(null);if(cur){cur.pause();cur.currentTime=0;cur=null}};
 const play=id=>{
   stop();
   const later=(f,s)=>timers.push(setTimeout(f,s*1000));
-  if(id==='scale'){['sa','re','ga','ma','pa','dha','ni','sa'].forEach((k,i)=>later(()=>light(k),SCALE[i]));later(()=>light(null),SCALE[7]+1.2)}
+  if(id==='scale'){P.forEach((p,i)=>later(()=>light(p[0]),SCALE[i]));later(()=>light(null),SCALE[8]+2.5)}
   else{light(id==='high-sa'?'sa':id);later(()=>light(null),1.1)}
   if(muted)return;
-  cur=audio[id]||(audio[id]=new Audio(`audio/${id}.mp3`));
+  cur=audio[id]||(audio[id]=new Audio(`audio/${id==='scale'?'full-scale':id}.mp3`));
   cur.play().catch(()=>{});
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)play(b.dataset.play)});
